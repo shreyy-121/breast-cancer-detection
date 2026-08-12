@@ -13,13 +13,13 @@ Binary classification: given measurements of a cell nuclei sample, predict `diag
 - Class distribution: 357 benign / 212 malignant — moderately imbalanced
 - `id` and the empty `Unnamed: 32` column are dropped before training
 - Split randomly (not time-based, since these are independent patient samples, not a time series):
-  - Train: 64%
-  - Validation: 16%
+  - Train: 60%
+  - Validation: 20%
   - Test: 20%
 
 ## Approach
 
-1. **Train/validation/test split**, 64/16/20, via two sequential 80/20 splits (`random_state=42`)
+1. **Train/validation/test split**, 60/20/20, via two sequential 80/20 splits (`random_state=42`)
 2. **Preprocessing**, fit only on the training set and then applied to validation/test to avoid leakage:
    - Numeric columns: Min-Max scaling
    - Categorical columns: one-hot encoding (unknown categories ignored) — none present in this dataset, but included for robustness
@@ -31,7 +31,7 @@ Binary classification: given measurements of a cell nuclei sample, predict `diag
 | Split      | Accuracy |
 |------------|----------|
 | Train      | 97.3%    |
-| Validation | 94.5%    |
+| Validation | 95.6%    |
 | Test       | 97.4%    |
 
 Train, validation, and test accuracy are close to each other, suggesting the model generalizes well and isn't overfitting. Note that accuracy alone can be a bit optimistic here given the class imbalance (63% benign) — see "Possible next steps" below.
