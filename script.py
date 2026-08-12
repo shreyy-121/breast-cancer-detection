@@ -14,7 +14,7 @@ raw_df = pd.read_csv('data.csv')  #location of where the dataset is located on t
 
 
 train_val_df, test_df = train_test_split(raw_df , test_size= 0.2 , random_state= 42)
-train_df, val_df = train_test_split(train_val_df , test_size= 0.2, random_state= 42)
+train_df, val_df = train_test_split(train_val_df , test_size= 0.25, random_state= 42)
 
 inputs = [col for col in train_df.columns if col not in ['id', 'diagnosis', 'Unnamed: 32']]
 target_col = 'diagnosis'
